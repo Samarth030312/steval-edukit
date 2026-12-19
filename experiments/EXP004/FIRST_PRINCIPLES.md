@@ -31,53 +31,36 @@ quantifies that with the sensitivity function and constrains it.
 Tutorial 4 derives `S` from its *meaning*, not by asserting a formula. Define fractional
 changes:
 
-```
-    fractional change in T = δT/T          fractional change in P = δP/P
-```
+$$\text{fractional change in } T = \delta T/T \qquad \text{fractional change in } P = \delta P/P$$
 
 The sensitivity is the limit of their ratio:
 
-```
-                 δT/T          P   dT
-    S(s) ≡ lim  ───────   =   ─── ────
-           δ→0   δP/P          T   dP
-```
+$$S(s) \equiv \lim_{\delta \to 0} \frac{\delta T/T}{\delta P/P} = \frac{P}{T}\frac{dT}{dP}$$
 
 With `T = PC/(1+PC)`:
 
-```
-    dT/dP = C/(1+PC)²
-```
+$$dT/dP = C/(1+PC)^2$$
 
 so
 
-```
-             P        C          P (1+PC)      C              1
-    S(s) = ────── ─────────  =  ───────── ──────────  =  ──────────
-            T     (1+PC)²         PC       (1+PC)²        1 + PC
-```
+$$S(s) = \frac{P}{T} \cdot \frac{C}{(1+PC)^2} = \frac{P(1+PC)}{PC} \cdot \frac{C}{(1+PC)^2} = \frac{1}{1 + PC}$$
 
-```
-    ┌──────────────────────┐
-    │  S(s) = 1/(1 + P C)  │
-    └──────────────────────┘
-```
+$$\boxed{S(s) = 1/(1 + P C)}$$
 
 **This is why `S` matters.** It is not merely "the transfer function from disturbance to
 error" — it is *literally* the factor by which a fractional plant error is transmitted to
 closed-loop behaviour. `|S| = 0.5` means a 10 % plant error produces a 5 % behaviour
 change. `|S| = 2` means it produces 20 %.
 
-For EXP004, `P = T_rotor` (the inner closed loop from EXP003) and `C = K_rotor`.
+For EXP004, $P = T_{\text{rotor}}$ (the inner closed loop from EXP003) and $C = K_{\text{rotor}}$.
 
 ---
 
 ## 3. Metrics (Tutorial 4 §6)
 
-```
-    M_S  = max over ω of |S(jω)|        reported in dB
-    ω_SC = the frequency where |S(jω_SC)| = 1
-```
+$$M_S = \max_{\omega} |S(j\omega)| \qquad \text{reported in dB}$$
+
+$$\omega_{\text{SC}} = \text{the frequency where } |S(j\omega_{\text{SC}})| = 1$$
 
 Below `ω_SC`, `|S| < 1` — plant variation is *attenuated*. Above it, `|S| > 1` — plant
 variation is *amplified*. `M_S` is the worst case anywhere.
@@ -86,16 +69,11 @@ variation is *amplified*. `M_S` is the worst case anywhere.
 
 ### Nyquist interpretation, and why it is the same statement
 
-```
-    1/S = 1 + P C
-```
+$$1/S = 1 + P C$$
 
 which is exactly the vector from the point `(−1, 0)` to `L(jω) = P(jω)C(jω)`. Therefore
 
-```
-    |V_S| = 1/|S|      and      M_S = 1 / min |1 + L(jω)|
-                                       ω
-```
+$$|V_S| = 1/|S| \qquad \text{and} \qquad M_S = 1 / \min_{\omega} |1 + L(j\omega)|$$
 
 **`M_S` is the reciprocal of the Nyquist curve's closest approach to `−1`.** Drawing the
 unit circle about `(−1,0)`: `|S| < 1` outside it, `|S| > 1` inside. A large `M_S` and a
@@ -146,9 +124,7 @@ expectation for what this rig should show.
 
 The pendulum response to a rotor reference step is
 
-```
-    θ(s)/φ_command(s) = G_pend(s) · T_rotor-tracking(s)
-```
+$$\theta(s)/\varphi_{\text{command}}(s) = G_{\text{pend}}(s) \cdot T_{\text{rotor-tracking}}(s)$$
 
 Because `G_pend(0) = 0` (the `s²` numerator), the pendulum **returns to zero** — it is
 displaced in transit, not permanently deflected. Its settling therefore has no non-zero

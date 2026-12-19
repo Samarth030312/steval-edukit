@@ -15,11 +15,9 @@
 
 ## 1. What changes: one sign
 
-```
-    SUSPENDED (EXP003/004):  G_pend = ω_r²s² / (s² + (ω_g/Q)s + ω_g²)
-    INVERTED  (EXP005):      G_pend = ω_r²s² / (s² + (ω_g/Q)s − ω_g²)
-                                                                 ↑ MINUS
-```
+$$\text{SUSPENDED (EXP003/004):}\quad G_{\text{pend}} = \frac{\omega_r^2 s^2}{s^2 + (\omega_g/Q)s + \omega_g^2}$$
+
+$$\text{INVERTED (EXP005):}\quad G_{\text{pend}} = \frac{\omega_r^2 s^2}{s^2 + (\omega_g/Q)s - \omega_g^2} \qquad \uparrow\ \text{MINUS}$$
 
 The parameters also differ (Tutorial 5 §8):
 
@@ -34,9 +32,7 @@ Physically: gravity **restores** a hanging pendulum and **destabilises** a stand
 Mathematically that is the sign of the `ω_g²` term, and it moves a pole from the left half
 plane to the right:
 
-```
-    poles of s² + 0.37366s − 55.85  =  −7.6625  and  +7.2888
-```
+$$\text{poles of } s^2 + 0.37366 s - 55.85 = -7.6625 \text{ and } +7.2888$$
 
 **+7.2888 rad/s → 137 ms e-folding time.** This is the "falls in a fraction of a second"
 of the student handout, quantified.
@@ -45,9 +41,7 @@ of the student handout, quantified.
 
 ## 2. The inner controller must now stabilise, not damp
 
-```
-    K_pend(s) = 300 + 30·s        SUPPLIED and FIXED by Tutorial 5
-```
+$$K_{\text{pend}}(s) = 300 + 30 \cdot s \qquad \text{SUPPLIED and FIXED by Tutorial 5}$$
 
 Thirty times the suspended-mode gain (`10 + 5s`). It is doing a categorically different
 job: EXP003's inner loop *damped* a stable resonance; this one *stabilises* an unstable
@@ -55,10 +49,9 @@ plant.
 
 It succeeds:
 
-```
-    den_pend + ω_r²·K_pend  =  s² + 24.4637s + 185.05
-    poles: −12.232 ± 5.953j       ζ = 0.899,  ω_n = 13.60 rad/s
-```
+$$\text{den\_pend} + \omega_r^2 \cdot K_{\text{pend}} = s^2 + 24.4637 s + 185.05$$
+
+$$\text{poles: } -12.232 \pm 5.953j \qquad \zeta = 0.899, \quad \omega_n = 13.60\ \text{rad/s}$$
 
 Both coefficients positive, both poles in the left half plane. **The inner loop is
 stable.**
@@ -80,15 +73,11 @@ The implied `T_d` is therefore **0.1 s**, not 0.5 s. Recorded, not silently corr
 
 ## 3. The outer loop must be inverted
 
-```
-    T_rotor(s) = den_pend / ( s²·(den_pend + ω_r²K_pend) )
-```
+$$T_{\text{rotor}}(s) = \frac{\text{den\_pend}}{s^2 \cdot (\text{den\_pend} + \omega_r^2 K_{\text{pend}})}$$
 
 `den_pend(0) = −ω_g² = −55.85`, so near DC
 
-```
-    T_rotor ≈ −55.85 / (185.05 s²) = −0.3018/s²        NEGATIVE DC gain
-```
+$$T_{\text{rotor}} \approx -55.85 / (185.05\, s^2) = -0.3018/s^2 \qquad \text{NEGATIVE DC gain}$$
 
 Closing the outer loop with a **positive** `K_rotor` is therefore **positive feedback**.
 

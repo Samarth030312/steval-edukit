@@ -52,31 +52,25 @@ hangs. Inverted mode is EXP005.
 
 ### Rotor (from Tutorial 1 §2)
 
-```
-    G_rotor(s) = 1/s²
-```
+$$G_{\text{rotor}}(s) = 1/s^2$$
 
 Double integrator. Two poles at the origin, no natural damping. Unverified on this rig —
 open item **OI-7**.
 
 ### Pendulum, suspended mode (from Tutorial 12 §2)
 
-```
-                     ω_r² s²
-    G_pend(s) = ─────────────────────       θ(s)/φ(s)
-                s² + (ω_g/Q)s + ω_g²
-```
+$$G_{\text{pend}}(s) = \frac{\omega_r^2 s^2}{s^2 + (\omega_g/Q)s + \omega_g^2} \qquad \theta(s)/\varphi(s)$$
 
 with, for the reference rig,
 
 | Symbol | Value | Unit | Provenance |
 |---|---|---|---|
-| `ω_r²` | 0.803 | (rad/s)² | Tutorial 12 §2 — **REFERENCE, not measured** |
-| `ω_g²` | 57.01 | (rad/s)² | Tutorial 12 §2 — **REFERENCE, not measured** |
-| `Q` | 27 | — | Tutorial 12 §2, from system identification |
-| `ω_g/Q` | 0.279648 | rad/s | derived |
+| $\omega_r^2$ | 0.803 | (rad/s)² | Tutorial 12 §2 — **REFERENCE, not measured** |
+| $\omega_g^2$ | 57.01 | (rad/s)² | Tutorial 12 §2 — **REFERENCE, not measured** |
+| $Q$ | 27 | — | Tutorial 12 §2, from system identification |
+| $\omega_g/Q$ | 0.279648 | rad/s | derived |
 
-`ω_g = 7.5505 rad/s` → 1.202 Hz natural frequency, decay time constant `2Q/ω_g = 7.15 s`.
+$\omega_g = 7.5505$ rad/s → 1.202 Hz natural frequency, decay time constant $2Q/\omega_g = 7.15$ s.
 The suspended pendulum rings for a long time; this matters for how long a run must be.
 
 **The `s²` numerator is the physics, not an artefact.** The pendulum responds to rotor
@@ -84,16 +78,14 @@ The suspended pendulum rings for a long time; this matters for how long a run mu
 happens. Two consequences follow immediately:
 
 - `G_pend(0) = 0`: a constant rotor angle produces no steady pendulum deflection.
-- Cascading with `G_rotor = 1/s²` gives `G_pend·G_rotor = ω_r²/(s² + (ω_g/Q)s + ω_g²)` —
+- Cascading with $G_{\text{rotor}} = 1/s^2$ gives $G_{\text{pend}} \cdot G_{\text{rotor}} = \omega_r^2/(s^2 + (\omega_g/Q)s + \omega_g^2)$ —
   the `s²` cancels the double integrator exactly. The pendulum sees the plant input
   directly.
 
 That cancellation gives the clean simulation identity used by the host tests: since
 `s²φ = u`,
 
-```
-    θ̈ + (ω_g/Q) θ̇ + ω_g² θ = ω_r² u
-```
+$$\ddot{\theta} + (\omega_g/Q)\dot{\theta} + \omega_g^2 \theta = \omega_r^2 u$$
 
 The pendulum is driven by the plant input with no algebraic loop.
 
@@ -103,10 +95,9 @@ The pendulum is driven by the plant input with no algebraic loop.
 
 ### Inner — pendulum, SUPPLIED AND FIXED (Tutorial 3 §3)
 
-```
-    K_pend(s) = K_P-Pend + K_d-Pend·s
-    K_P-Pend = 10.0,  K_I-Pend = 0.0,  T_d-Pend = 0.5 s,  K_d-Pend = 5.0
-```
+$$K_{\text{pend}}(s) = K_{\text{P-Pend}} + K_{\text{d-Pend}} \cdot s$$
+
+$$K_{\text{P-Pend}} = 10.0, \quad K_{\text{I-Pend}} = 0.0, \quad T_{\text{d-Pend}} = 0.5\ \text{s}, \quad K_{\text{d-Pend}} = 5.0$$
 
 Tutorial 3 supplies this and explicitly defers its design ("`K_Pend` will be the subject of
 additional design effort in the future"). It is **not** a free parameter in EXP003, and the
@@ -114,10 +105,9 @@ firmware treats it as a constant rather than an argument, so it cannot drift bet
 
 ### Outer — rotor, TO BE DESIGNED (Tutorial 3 §6)
 
-```
-    K_rotor(s) = K_P-Rotor + K_d-Rotor·s
-    Design 1 defaults: K_P = 6, K_I = 0, T_d = 0.8 s, K_d = 4.8
-```
+$$K_{\text{rotor}}(s) = K_{\text{P-Rotor}} + K_{\text{d-Rotor}} \cdot s$$
+
+$$\text{Design 1 defaults:}\quad K_P = 6, \quad K_I = 0, \quad T_d = 0.8\ \text{s}, \quad K_d = 4.8$$
 
 ---
 
@@ -125,32 +115,20 @@ firmware treats it as a constant rather than an argument, so it cannot drift bet
 
 Tutorial 3 §4 gives the inner-loop relation with the pendulum reference held at zero:
 
-```
-    φ_Rotor(s) = ( φ_Rotor-Control(s) − φ_Rotor(s)·G_pend(s)·K_pend(s) ) · G_rotor(s)
-```
+$$\varphi_{\text{Rotor}}(s) = \left( \varphi_{\text{Rotor-Control}}(s) - \varphi_{\text{Rotor}}(s) \cdot G_{\text{pend}}(s) \cdot K_{\text{pend}}(s) \right) \cdot G_{\text{rotor}}(s)$$
 
 from which
 
-```
-                              G_rotor(s)
-    T_rotor(s) = ────────────────────────────────────         (inner closed loop)
-                 1 + G_pend(s)·K_pend(s)·G_rotor(s)
-```
+$$T_{\text{rotor}}(s) = \frac{G_{\text{rotor}}(s)}{1 + G_{\text{pend}}(s) \cdot K_{\text{pend}}(s) \cdot G_{\text{rotor}}(s)} \qquad \text{(inner closed loop)}$$
 
 and with the outer controller,
 
-```
-                            T_rotor(s)·K_rotor(s)
-    T_rotor-tracking(s) = ──────────────────────────           (outer closed loop)
-                          1 + T_rotor(s)·K_rotor(s)
-```
+$$T_{\text{rotor-tracking}}(s) = \frac{T_{\text{rotor}}(s) \cdot K_{\text{rotor}}(s)}{1 + T_{\text{rotor}}(s) \cdot K_{\text{rotor}}(s)} \qquad \text{(outer closed loop)}$$
 
 **Firmware form.** Rearranging, the plant input is the *sum* of the two controller
 outputs:
 
-```
-    u = K_rotor(φ_cmd − φ)  +  K_pend(θ_cmd − θ)
-```
+$$u = K_{\text{rotor}}(\varphi_{\text{cmd}} - \varphi) + K_{\text{pend}}(\theta_{\text{cmd}} - \theta)$$
 
 This reading is independently corroborated by the UCLA reference project, which describes
 its own Dual PID mode as "implemented as summation of Primary and Secondary PID controller
@@ -158,13 +136,10 @@ structures… summed and supplied to Rotor Control".
 
 Substituting the plants:
 
-```
-    T_rotor(s) = ─────────── s² + (ω_g/Q)s + ω_g² ─────────────
-                 s²·[ s² + ((ω_g/Q) + ω_r²K_d-Pend)s + (ω_g² + ω_r²K_P-Pend) ]
-```
+$$T_{\text{rotor}}(s) = \frac{s^2 + (\omega_g/Q)s + \omega_g^2}{s^2 \cdot [\, s^2 + ((\omega_g/Q) + \omega_r^2 K_{\text{d-Pend}})s + (\omega_g^2 + \omega_r^2 K_{\text{P-Pend}}) \,]}$$
 
-With the supplied inner gains the bracket is `s² + 4.29465 s + 65.04` — the inner loop has
-turned a `Q = 27` resonance (`ζ = 0.0185`) into `ζ = 0.266`. **The inner loop's job is to
+With the supplied inner gains the bracket is $s^2 + 4.29465 s + 65.04$ — the inner loop has
+turned a $Q = 27$ resonance ($\zeta = 0.0185$) into $\zeta = 0.266$. **The inner loop's job is to
 damp the pendulum**, and the numbers show it doing exactly that, by a factor of 14.
 
 Note `T_rotor` retains `s²` in its denominator: the rotor is still a double integrator at
@@ -175,22 +150,18 @@ derivative term.
 
 ## 6. Control effort (Tutorial 3 §5)
 
-```
-                     u(s)          K_rotor(s)
-    CE(s) = ──────────────── = ──────────────────────
-            φ_Command(s)       1 + T_rotor(s)·K_rotor(s)
-```
+$$CE(s) = \frac{u(s)}{\varphi_{\text{Command}}(s)} = \frac{K_{\text{rotor}}(s)}{1 + T_{\text{rotor}}(s) \cdot K_{\text{rotor}}(s)}$$
 
 Tutorial 3 notes this "also appears as the Noise Sensitivity Function" — the same transfer
 function measures both, so a design that is quiet against noise is also cheap to run.
 
 Metrics:
 
-```
-    CE_Max-Amplitude = max |u(t)|
-    CE_Max-Power     = max u(t)²
-    CE_Total         = ∫ |u| dt
-```
+$$CE_{\text{Max-Amplitude}} = \max |u(t)|$$
+
+$$CE_{\text{Max-Power}} = \max u(t)^2$$
+
+$$CE_{\text{Total}} = \int |u|\, dt$$
 
 ### Documented conflict in the source, resolved by evidence
 
@@ -198,7 +169,7 @@ Tutorial 3 §5 writes the third metric as the **signed** integral `∫u(τ)dτ`,
 table labels it "Control Effort Total Energy" with the value **11.0** for Design 1.
 
 The written formula cannot be what the tool computes. `CE(s)` has **zero DC gain** — as
-`s→0`, `T_rotor→∞` so `CE ≈ K_P-Rotor·s²/(T_rotor·K_P-Rotor) → 0` — therefore the signed
+$s \to 0$, $T_{\text{rotor}} \to \infty$ so $CE \approx K_{\text{P-Rotor}}\, s^2/(T_{\text{rotor}} \cdot K_{\text{P-Rotor}}) \to 0$ — therefore the signed
 integral of `u` is exactly **zero**. Numerically confirmed: `0.0000`.
 
 Testing all three candidate readings against Tutorial 3's own Design 1 value:

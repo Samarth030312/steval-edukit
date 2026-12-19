@@ -57,10 +57,9 @@ quantity. The firmware enforces both (`enr312_pd.c`), and the placement is unit-
 
 From Tutorial 1 §2:
 
-```
-    Rotor plant       P(s) = 1/s²           double integrator
-    Rotor controller  C(s) = K_P + K_d·s    K_d = K_P·T_d
-```
+$$\text{Rotor plant:}\quad P(s) = 1/s^2 \qquad \text{double integrator}$$
+
+$$\text{Rotor controller:}\quad C(s) = K_P + K_d \cdot s \qquad K_d = K_P \cdot T_d$$
 
 **Why `1/s²`?** The rotor is commanded through a stepper whose control input behaves as
 an angular *acceleration* demand; angle is its double integral. This is the model
@@ -73,20 +72,18 @@ derivative term is not a refinement here; it is the only source of damping in th
 
 ## 4. The four transfer functions
 
-With `L(s) = P(s)C(s) = (K_d s + K_P)/s²`:
+With $L(s) = P(s)C(s) = (K_d s + K_P)/s^2$:
 
 | Name | Definition | Closed form | Measures |
 |---|---|---|---|
-| Sensitivity | `S = 1/(1+L)` | `s²/(s² + K_d s + K_P)` | error rejection |
-| Complementary sensitivity | `T = L/(1+L)` | `(K_d s + K_P)/(s² + K_d s + K_P)` | **reference tracking** |
-| Load-disturbance sensitivity | `S_D = P/(1+L)` | `1/(s² + K_d s + K_P)` | **disturbance rejection** |
-| Noise sensitivity | `C/(1+L)` | `s²(K_d s + K_P)/(K_P(s² + K_d s + K_P))` | noise amplification |
+| Sensitivity | $S = 1/(1+L)$ | $s^2/(s^2 + K_d s + K_P)$ | error rejection |
+| Complementary sensitivity | $T = L/(1+L)$ | $(K_d s + K_P)/(s^2 + K_d s + K_P)$ | **reference tracking** |
+| Load-disturbance sensitivity | $S_D = P/(1+L)$ | $1/(s^2 + K_d s + K_P)$ | **disturbance rejection** |
+| Noise sensitivity | $C/(1+L)$ | $s^2(K_d s + K_P)/(K_P(s^2 + K_d s + K_P))$ | noise amplification |
 
 All share the closed-loop denominator, so
 
-```
-    ω_n = √K_P   [rad/s]           ζ = K_d / (2√K_P)   [dimensionless]
-```
+$$\omega_n = \sqrt{K_P} \quad [\text{rad/s}] \qquad \zeta = K_d / (2\sqrt{K_P}) \quad [\text{dimensionless}]$$
 
 `S + T = 1` identically — the fundamental constraint. You cannot make both small at the
 same frequency; the design is a trade, not an optimisation.
@@ -110,14 +107,14 @@ would remove the zero and change `T(s)` — a different experiment.
 |---|---|---|
 | `R`, `Y`, `e`, `N` | reference, output, error, noise — all rotor **angle** | deg (rad in models) |
 | `D`, `U`, `u` | plant input — rotor angular **acceleration** demand | plant-input units (OI-7) |
-| `K_P` | proportional gain | 1/s² |
-| `T_d` | derivative time | s |
-| `K_d` | `K_P·T_d` | 1/s |
-| `ω_n` | `√K_P` | rad/s |
-| `ζ` | `K_d/(2√K_P)` | — |
-| `T_s` | sample period | 0.002 s |
+| $K_P$ | proportional gain | $1/s^2$ |
+| $T_d$ | derivative time | s |
+| $K_d$ | $K_P \cdot T_d$ | $1/s$ |
+| $\omega_n$ | $\sqrt{K_P}$ | rad/s |
+| $\zeta$ | $K_d/(2\sqrt{K_P})$ | — |
+| $T_s$ | sample period | 0.002 s |
 
-**Sign convention:** `e = R − (Y + N)`. Positive error means the output is *below* the
+**Sign convention:** $e = R - (Y + N)$. Positive error means the output is *below* the
 reference. Rotor angle sign follows EXP001, and remains **UNDETERMINED** until measured
 (open item OI-2). A sign error here converts negative feedback into positive feedback.
 
@@ -136,9 +133,9 @@ zero. Compared against zero, `S_D` *never settles at all* — see §7.
 The controller runs at `T_s = 2 ms`. Two departures from the ideal `C(s)`, both
 deliberate:
 
-**Backward-difference derivative:** `de/dt ≈ (e[k] − e[k−1])/T_s`.
+**Backward-difference derivative:** $de/dt \approx (e[k] - e[k-1])/T_s$.
 
-**First-order low-pass on the derivative**, `a = 1 − exp(−2π f_c T_s)`, default
+**First-order low-pass on the derivative**, $a = 1 - \exp(-2\pi f_c T_s)$, default
 `f_c = 10 Hz` giving `a = 0.11809`.
 
 This filter is **forced by EXP001's measurements**, not chosen by taste. EXP001 equations
