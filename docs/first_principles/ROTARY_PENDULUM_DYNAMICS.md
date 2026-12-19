@@ -6,14 +6,14 @@ compared with the rig on 2026-10-21 (update below).
 
 > **Status update, 2026-10-22: compared with the rig.**
 >
-> - **ωg².** Six free swings give ωg² = 48.0 ± 0.5 rad²/s², not the Tutorial's 57.01 or
+> - **ωg².** Six free swings give $\omega_g^2 = 48.0 \pm 0.5$ rad²/s², not the Tutorial's 57.01 or
 >   55.85 (`results/reports/2026-10-21d_rig_session.md`). The rod is 0.26 m, the
 >   Tutorial's length. So the rig's pendulum is not the uniform rod of §6: its mass sits
 >   further from the pivot. The rig carries a small paper holder clipped at the tip, and
 >   a tip mass of 0.19–0.47 of the rod's (depending on where its centre sits) gives
->   exactly 48. With m the rod mass and M the tip mass at distance d,
->   ωg² = g(mL/2 + Md)/(mL²/3 + Md²).
-> - **ωr².** It follows from ωr² = ωg²·r/g (§6) with r = 0.14 m: 0.685, not 0.803.
+>   exactly 48. With $m$ the rod mass and $M$ the tip mass at distance $d$,
+>   $\omega_g^2 = g(mL/2 + Md)/(mL^2/3 + Md^2)$.
+> - **ωr².** It follows from $\omega_r^2 = \omega_g^2 \cdot r/g$ (§6) with $r = 0.14$ m: 0.685, not 0.803.
 > - **Damping.** Assumption A3 (viscous damping) is wrong for this pivot. Small swings
 >   decay by dry (Coulomb) friction, about 0.35–0.40 rad/s², and large swings lose more
 >   than that, about a viscous Q of 60 on top. The host plant and the MATLAB
@@ -53,7 +53,7 @@ uniform rod, is clamped to the encoder shaft, so it swings in the vertical plane
 |---|---|---|---|---|
 | θ | arm angle about the vertical motor axis | rad | `z` datum | counter-clockwise seen from above (to be confirmed: EXP001 P1) |
 | ψ | pendulum angle about the radial encoder axis, **one absolute coordinate** | rad | hanging straight down | the sense in which the *hanging* pendulum swings when the arm accelerates in +θ |
-| α | Tutorial-5 deviation from upright, α = π − ψ | rad | upright | rod tilts toward −θ (the way it lags when the arm accelerates in +θ) |
+| α | Tutorial-5 deviation from upright, $\alpha = \pi - \psi$ | rad | upright | rod tilts toward $-\theta$ (the way it lags when the arm accelerates in $+\theta$) |
 | r̂, t̂, ẑ | radial, tangential (+θ direction), vertical up | — | — | right-handed |
 
 ## 3. Assumptions
@@ -62,55 +62,55 @@ uniform rod, is clamped to the encoder shaft, so it swings in the vertical plane
 |---|---|---|
 | A1 | The arm motion θ(t) is **imposed**: a microstepping stepper follows its step train | missed steps break it; the model cannot see them (§8) |
 | A2 | Pendulum is a rigid body; J is its inertia about the pivot axis | flexible rod adds modes; not expected at these frequencies |
-| A3 | Pivot friction is viscous: torque −c ψ̇ | Coulomb/stiction gives amplitude-dependent decay (§8) |
+| A3 | Pivot friction is viscous: torque $-c\,\dot{\psi}$ | Coulomb/stiction gives amplitude-dependent decay (§8) |
 | A4 | Arm is rigid and horizontal; pivot axis exactly radial | small tilt adds a gravity component along the arm |
 | A5 | The rod is thin: its inertia about the axis through its own length is negligible | changes the centrifugal term by < 1 % |
 
 ## 4. Derivation
 
-Work in the frame rotating with the arm, angular velocity Ω = θ̇ ẑ, origin at the
-pivot. A rod element dm at distance s from the pivot, along the rod, sits at
+Work in the frame rotating with the arm, angular velocity $\Omega = \dot{\theta}\,\hat{z}$, origin at the
+pivot. A rod element $dm$ at distance $s$ from the pivot, along the rod, sits at
 
-    p(s) = −s sinψ t̂ − s cosψ ẑ        (relative to the pivot)
+$$p(s) = -s\,\sin\psi\,\hat{t} - s\,\cos\psi\,\hat{z} \qquad \text{(relative to the pivot)}$$
 
-The only generalised coordinate is ψ; ∂p/∂ψ = −s cosψ t̂ + s sinψ ẑ.
+The only generalised coordinate is $\psi$; $\partial p/\partial\psi = -s\,\cos\psi\,\hat{t} + s\,\sin\psi\,\hat{z}$.
 The forces per element, in the rotating frame:
 
-1. **Gravity** −g dm ẑ  →  generalised force  −g s sinψ dm
-2. **Pivot acceleration** (the pivot is at radius r): the tangential component
-   r θ̈ t̂ appears as the pseudo-force −r θ̈ dm t̂  →  +r θ̈ s cosψ dm.
-   The centripetal component −r θ̇² r̂ is along the pivot axis, so it does no work.
-3. **Centrifugal** θ̇² × (horizontal distance from the motor axis): only the t̂
-   part −s sinψ does work  →  θ̇² s² sinψ cosψ dm
-4. **Coriolis** −2Ω × v: v lies in the (t̂, ẑ) plane, so Ω × v is along r̂,
+1. **Gravity** $-g\,dm\,\hat{z}$ → generalised force $-g\,s\,\sin\psi\,dm$
+2. **Pivot acceleration** (the pivot is at radius $r$): the tangential component
+   $r\,\ddot{\theta}\,\hat{t}$ appears as the pseudo-force $-r\,\ddot{\theta}\,dm\,\hat{t}$ → $+r\,\ddot{\theta}\,s\,\cos\psi\,dm$.
+   The centripetal component $-r\,\dot{\theta}^2\,\hat{r}$ is along the pivot axis, so it does no work.
+3. **Centrifugal** $\dot{\theta}^2 \times$ (horizontal distance from the motor axis): only the $\hat{t}$
+   part $-s\,\sin\psi$ does work → $\dot{\theta}^2\,s^2 \sin\psi \cos\psi\,dm$
+4. **Coriolis** $-2\Omega \times v$: $v$ lies in the $(\hat{t}, \hat{z})$ plane, so $\Omega \times v$ is along $\hat{r}$,
    the pivot axis. No work.
-5. **Euler** −Ω̇ × p: its t̂ part is the pivot term already counted; the r̂ part
+5. **Euler** $-\dot{\Omega} \times p$: its $\hat{t}$ part is the pivot term already counted; the $\hat{r}$ part
    is along the axis. No work.
 
-Integrate over the rod, with m lc = ∫ s dm and J = ∫ s² dm, and add damping:
+Integrate over the rod, with $m l_c = \int s\,dm$ and $J = \int s^2\,dm$, and add damping:
 
-    J ψ̈ = −m g lc sinψ + m r lc cosψ θ̈ + J θ̇² sinψ cosψ − c ψ̇            (5)
+$$J\,\ddot{\psi} = -m g l_c \sin\psi + m r l_c \cos\psi\,\ddot{\theta} + J\,\dot{\theta}^2 \sin\psi \cos\psi - c\,\dot{\psi} \tag{5}$$
 
 Divide by J:
 
-    ψ̈ = −ωg² sinψ + ωr² cosψ θ̈ + θ̇² sinψ cosψ − γ ψ̇                       (6)
+$$\ddot{\psi} = -\omega_g^2 \sin\psi + \omega_r^2 \cos\psi\,\ddot{\theta} + \dot{\theta}^2 \sin\psi \cos\psi - \gamma\,\dot{\psi} \tag{6}$$
 
-    ωg² = m g lc / J,   ωr² = m r lc / J,   γ = c / J = ωg / Q
+$$\omega_g^2 = m g l_c / J, \quad \omega_r^2 = m r l_c / J, \quad \gamma = c/J = \omega_g/Q$$
 
 Equation (6) is `matlab/models/rotary_pendulum_psiddot.m`. The arm obeys
-θ̈ = u, the acceleration the firmware commands.
+$\ddot{\theta} = u$, the acceleration the firmware commands.
 
 ## 5. Linearisation, and the sign flip
 
-**Hanging** (ψ small): ψ̈ + γψ̇ + ωg²ψ = **+ωr²** θ̈, so
+**Hanging** ($\psi$ small): $\ddot{\psi} + \gamma\dot{\psi} + \omega_g^2\psi = +\omega_r^2\,\ddot{\theta}$, so
 
-    G_pend,susp(s) = ωr² s² / (s² + γ s + ωg²)        = Tutorial 3/12 exactly
+$$G_{\text{pend,susp}}(s) = \frac{\omega_r^2\,s^2}{s^2 + \gamma s + \omega_g^2} = \text{Tutorial 3/12 exactly}$$
 
-**Upright** (ψ = π + δ): sinψ ≈ −δ, cosψ ≈ −1, so δ̈ + γδ̇ − ωg²δ = **−ωr²** θ̈.
+**Upright** ($\psi = \pi + \delta$): $\sin\psi \approx -\delta$, $\cos\psi \approx -1$, so $\ddot{\delta} + \gamma\dot{\delta} - \omega_g^2\delta = -\omega_r^2\,\ddot{\theta}$.
 
 In the encoder's own coordinate, the coupling **changes sign** between the two
-modes. The Tutorial 5 model G_pend = +ωr² s²/(s² + γs − ωg²) holds for
-α = π − ψ = −δ, i.e. an angle measured in the *opposite* sense to the hanging one.
+modes. The Tutorial 5 model $G_{\text{pend}} = +\omega_r^2\,s^2/(s^2 + \gamma s - \omega_g^2)$ holds for
+$\alpha = \pi - \psi = -\delta$, i.e. an angle measured in the *opposite* sense to the hanging one.
 
 **Hardware consequence (new; critical for EXP005).** If EXP005 feeds the encoder
 angle to the Tutorial-5 inner controller with the hanging-mode sign, the inner
@@ -118,9 +118,9 @@ loop has positive feedback. The lab reproduces this with the preset *Pendulum
 encoder sign wrong*: the pendulum is lost **0.17 s** after the first disturbance.
 The required firmware convention is therefore:
 
-> **α (EXP005) = −(ψ − π), with ψ in the same sense as EXP003.**
+> **$\alpha$ (EXP005) $= -(\psi - \pi)$, with $\psi$ in the same sense as EXP003.**
 > Operational check before closing the loop: with the pendulum held upright and
-> the motor ARMED but not running, tilt the pendulum toward −θ by hand. α must
+> the motor ARMED but not running, tilt the pendulum toward $-\theta$ by hand. $\alpha$ must
 > read **positive**.
 
 This is separate from the Tutorial-5 *outer-loop* sign inversion already in
@@ -134,9 +134,9 @@ The old 3-D animation drew +α toward +θ, which is the wrong way. Corrected in
 
 | Check | Physics says | Tutorial values give | Verdict |
 |---|---|---|---|
-| ωr² / ωg² = r / g | r ≈ 0.14 m (Edukit manual) | 0.1410 m (T5), 0.1382 m (T3/12) | **consistent** to 1.3 % |
-| ωg² = g / (L · k), with k = J/(m lc L) | k = 2/3 for a uniform rod | 0.6805 | consistent with a rod plus a small clamp or encoder hub at its end |
-| ωg² the same hanging and upright (one rigid body) | **equal** | 57.01 vs 55.85 | **conflict, 2.1 %** |
+| $\omega_r^2 / \omega_g^2 = r/g$ | $r \approx 0.14$ m (Edukit manual) | 0.1410 m (T5), 0.1382 m (T3/12) | **consistent** to 1.3 % |
+| $\omega_g^2 = g/(L \cdot k)$, with $k = J/(m l_c L)$ | $k = 2/3$ for a uniform rod | 0.6805 | consistent with a rod plus a small clamp or encoder hub at its end |
+| $\omega_g^2$ the same hanging and upright (one rigid body) | **equal** | 57.01 vs 55.85 | **conflict, 2.1 %** |
 | Q the same hanging and upright (same bearing) | roughly equal | 27 vs 20 | plausible (load-dependent friction), unproven |
 
 The 2.1 % disagreement in ωg² cannot come from the physics in §4. Either the two
@@ -178,8 +178,8 @@ than the Tutorial conflict itself. Validated on synthetic data with encoder quan
 ωg² recovered within 0.03 %, Q within 0.2 %, the datum offset within 0.01°.
 
 The result replaces the Tutorial ωg² and Q in `rotary_pendulum_params.m`, with
-its provenance recorded. ωr² then follows from r (measured with a ruler) via
-ωr² = ωg² r / g.
+its provenance recorded. $\omega_r^2$ then follows from $r$ (measured with a ruler) via
+$\omega_r^2 = \omega_g^2 r / g$.
 
 ## 10. Validation evidence (MATLAB R2026a, executed 2026-10-11)
 

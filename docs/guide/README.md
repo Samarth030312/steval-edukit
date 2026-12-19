@@ -180,7 +180,7 @@ What happens:
 The middle one swings most. Why? The arm starts and stops at a fixed step rate, so
 each start and each stop is a sudden change of arm speed, and each kicks the pendulum,
 in opposite directions. Two opposite kicks a time T apart leave a swing of
-2A·|sin(ωg·T/2)|, where A is the swing one kick alone would cause. With the Tutorial
+$2A \cdot |\sin(\omega_g T/2)|$, where $A$ is the swing one kick alone would cause. With the Tutorial
 pendulum (period 0.83 s):
 - **1°, 0.04 s:** the two kicks come almost together and nearly cancel.
 - **5°, 0.22 s:** about a quarter period. The kicks add to 1.4 A; the most would be 2A,
@@ -295,8 +295,8 @@ you should see. Rig results for every mission are in
 ![T9](img/g10_t9.png)
 
 - **Setup:** the pendulum hangs, and the arm is controlled by state feedback,
-  u = −k1(θ − r) − k2 θ̇. Choosing the closed-loop natural frequency ωN and damping ζ
-  gives k1 = ωN² and k2 = 2ζωN.
+  $u = -k_1(\theta - r) - k_2\,\dot{\theta}$. Choosing the closed-loop natural frequency $\omega_N$ and damping $\zeta$
+  gives $k_1 = \omega_N^2$ and $k_2 = 2\zeta\omega_N$.
 - **Bottom plot:** the two closed-loop poles.
 - **Try:** *ωN 2, ζ 0.2*: the poles move towards the imaginary axis and the arm
   overshoots.
@@ -344,11 +344,11 @@ error than the best dual PID.
 A linear controller cannot bring a hanging pendulum upright:
 
 - **The sign problem.** The arm changes the pendulum's energy in proportion to
-  ψ̇ cos ψ, and cos ψ changes sign as the pendulum passes the horizontal. A fixed
+  $\dot{\psi}\cos\psi$, and $\cos\psi$ changes sign as the pendulum passes the horizontal. A fixed
   linear law pushes the wrong way for half of every swing.
 - **The swing-up's answer.** The swing-up controller works with the pendulum's
-  energy, E = ψ̇²/(2ωg²) + 1 − cos ψ: 0 hanging still, 2 upright still. It pumps until
-  E reaches 2, and when the pendulum comes slowly enough near the top, the LQR catches
+  energy, $E = \dot{\psi}^2/(2\omega_g^2) + 1 - \cos\psi$: 0 hanging still, 2 upright still. It pumps until
+  $E$ reaches 2, and when the pendulum comes slowly enough near the top, the LQR catches
   it.
 
 In LAB → HANGING → **Energy (swing / swing-up)**, set PENDULUM to **180** and press
@@ -361,8 +361,8 @@ and keeps it there. **0** stops a swing.
 
 ![pendulum target 90](img/g15_target90_sim.png)
 
-**Why not "stand still at 90°"?** A pendulum held still at angle ψ needs a constant arm
-acceleration of (ωg²/ωr²)·tan ψ: forever, and infinite at 90°. Only 0° and 180° are
+**Why not "stand still at 90°"?** A pendulum held still at angle $\psi$ needs a constant arm
+acceleration of $(\omega_g^2/\omega_r^2)\cdot\tan\psi$: forever, and infinite at 90°. Only 0° and 180° are
 places where the pendulum can rest. That is physics, not a limitation of the
 controller.
 

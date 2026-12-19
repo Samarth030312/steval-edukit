@@ -8,7 +8,7 @@ cause that was found and the fix. Firmware versions are listed in
 ```mermaid
 flowchart TD
     A[Something is wrong] --> B{Does the PC see the ST-LINK?<br/>odyssix.stm32.listBoards}
-    B -- no --> C[USB / ST-LINK section]
+    B -- no --> C["USB / ST-LINK section"]
     B -- yes --> D{Does CONNECT show<br/>live telemetry?}
     D -- no --> E[Serial link section]
     D -- yes --> F{Does ARM succeed?}

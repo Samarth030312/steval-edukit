@@ -57,11 +57,11 @@ Begin from physical laws.
 
 For translational motion:
 
-    F = m a
+$$F = m a$$
 
 For rotational motion:
 
-    τ = I α
+$$\tau = I\,\alpha$$
 
 Then add physically justified effects:
 
@@ -109,11 +109,11 @@ Derive:
 
 Record:
 
-    x_dot = f(x,u)
+$$\dot{x} = f(x,u)$$
 
 and, where appropriate:
 
-    y = h(x,u)
+$$y = h(x,u)$$
 
 ## 8. Equilibrium
 
@@ -121,7 +121,7 @@ Define the operating point.
 
 For an equilibrium:
 
-    x_dot = 0
+$$\dot{x} = 0$$
 
 Identify whether the equilibrium is stable or unstable.
 
@@ -131,8 +131,8 @@ Linearization is local.
 
 Around an equilibrium:
 
-    x_dot ≈ A δx + B δu
-    y     ≈ C δx + D δu
+$$\dot{x} \approx A\,\delta x + B\,\delta u$$
+$$y \approx C\,\delta x + D\,\delta u$$
 
 Always state:
 

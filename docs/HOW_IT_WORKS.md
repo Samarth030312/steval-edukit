@@ -42,18 +42,18 @@ the others:
 
 One equation, derived in [pendulum dynamics](first_principles/ROTARY_PENDULUM_DYNAMICS.md):
 
-    ψ̈ = −ωg² sin ψ + ωr² cos ψ · θ̈ + θ̇² sin ψ cos ψ − (friction)
+$$\ddot{\psi} = -\omega_g^2 \sin\psi + \omega_r^2 \cos\psi \cdot \ddot{\theta} + \dot{\theta}^2 \sin\psi \cos\psi - (\text{friction})$$
 
-In words: gravity pulls the pendulum down (ωg² says how hard), and when the arm
-speeds up (θ̈), the pendulum is pushed sideways (ωr² says how hard). Two numbers
-describe your pendulum: **ωg²**, measured by a free swing, and **ωr²**, which follows
-from the arm's length. Our rig measured ωg² = 48.0; the Tutorials use 57. The app
+In words: gravity pulls the pendulum down ($\omega_g^2$ says how hard), and when the arm
+speeds up ($\ddot{\theta}$), the pendulum is pushed sideways ($\omega_r^2$ says how hard). Two numbers
+describe your pendulum: **$\omega_g^2$**, measured by a free swing, and **$\omega_r^2$**, which follows
+from the arm's length. Our rig measured $\omega_g^2 = 48.0$; the Tutorials use 57. The app
 starts with our measured value. After a free swing it offers to use yours for the rest
 of the session, and the top bar always says which one is in use.
 
 ## What "the control code" does, every 2 ms
 
-1. Read the arm angle θ (counted in microsteps) and the pendulum angle ψ (from the encoder).
+1. Read the arm angle $\theta$ (counted in microsteps) and the pendulum angle $\psi$ (from the encoder).
 2. Work out the error: how far the arm is from where it should be, and how far the
    pendulum is from hanging or from upright.
 3. Compute u, the arm acceleration, from the gains (PD, PID, state feedback, LQR,
@@ -75,8 +75,8 @@ a different sequence of set-points.
 4. Press **▶ PLAY** (bottom right) to watch it move in 3-D. Drag the time bar to scrub.
 5. Change one gain on the left, for example **k2 arm rate** from 2 to 0.5, press Enter,
    and press **PLAY SIMULATION** again. The arm now overshoots the step by about 45 %.
-   The theory says why: the arm obeys θ̈ = −k1(θ − r) − k2 θ̇, so its damping ratio is
-   k2 / (2√k1), 1 before and 0.25 after.
+   The theory says why: the arm obeys $\ddot{\theta} = -k_1(\theta - r) - k_2\,\dot{\theta}$, so its damping ratio is
+   $k_2 / (2\sqrt{k_1})$, 1 before and 0.25 after.
 6. The table under the 3-D view lists the numbers that matter for that mission:
    SIM is the simulation, RIG fills in when you run it on the rig, REF is what the
    Tutorial says.
@@ -134,6 +134,6 @@ scopes.
 | SIM / RIG / REF | simulation / measured on the rig / the Tutorial's value |
 | datum | the zero of an angle. ZERO DATUMS sets the arm and the hanging pendulum to 0 |
 | u | the arm acceleration the controller asks for, deg/s² |
-| α, ψ | pendulum angle from upright, from hanging (α = 180° − ψ) |
+| $\alpha$, $\psi$ | pendulum angle from upright, from hanging ($\alpha = 180° - \psi$) |
 | phase | where the experiment is in its sequence: capture, balance, step, hold, done |
 | 500 Hz record | every control tick of the last 2 s, sent by the firmware after a push or a fall |

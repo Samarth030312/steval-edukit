@@ -123,8 +123,8 @@ stateDiagram-v2
     HOLD --> DONE: $stop
 ```
 
-In SWINGUP the arm pumps energy: u = u_on·sat(10(2 + δ − E))·sign(ψ̇ cos ψ), plus a PD
-that keeps the arm near home. E is the pendulum's normalised energy, and δ is a learnt
+In SWINGUP the arm pumps energy: $u = u_{\text{on}} \cdot \text{sat}(10(2 + \delta - E)) \cdot \text{sign}(\dot{\psi}\cos\psi)$, plus a PD
+that keeps the arm near home. $E$ is the pendulum's normalised energy, and $\delta$ is a learnt
 correction. In HOLD the 4-state LQR balances. The full law is in
 [`experiments/EXP024`](../experiments/EXP024/README.md).
 
