@@ -136,6 +136,21 @@ results/           figures, tables and one report per rig session
 docs/              guide, design, architecture, physics, hardware, troubleshooting
 ```
 
+## Credits and originality
+
+The hardware is ST's **STEVAL-EDUKIT01**, and the control-systems curriculum it is built around is
+the UCLA–ST Edukit course of Prof. William J. Kaiser. This repository is an **independent,
+from-scratch implementation** inspired by that course: the bare-metal firmware, the PC emulator,
+the MATLAB lab app, the experiments and every measurement here are the author's own work. ST's
+manuals, the course tutorials and the UCLA reference project are cited for reference — never copied
+or redistributed ([references](docs/REFERENCES.md)).
+
+## Related
+
+Same lab family, same app design: [Rhino DC servo lab](https://github.com/Samarth030312/rhino-rmcs-2303-dc-servo-control) ·
+[Arduino temperature control lab](https://github.com/Samarth030312/arduino-temperature-control-lab) ·
+[Arduino water level control lab](https://github.com/Samarth030312/arduino-water-level-control-lab).
+
 ## License
 
 MIT for the original work ([`LICENSE`](LICENSE)). The ST HAL (BSD-3-Clause) and Arm
